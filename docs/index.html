@@ -160,7 +160,7 @@
       <a class="btn primary" href="https://github.com/erhell/RWRUMI">Repository</a>
       <a class="btn ghost" href="https://rwr.ethz.ch/">Course website</a>
     </div>
-    <p class="note" style="margin-top:28px">Status: OAK-D Pro driver and AprilTag localization working (<a href="#camera">section 7</a>). Next: test with a printed tag, then <code>rwrumi_description</code>.</p>
+    <p class="note" style="margin-top:28px">Status: OAK-D Pro driver and AprilTag localization working (<a href="#camera">section 7</a>). Glove v9e → ORCA v2 teleoperation in one RViz window (both hands, camera, control panel), built and tested without hardware (<a href="#teleop">section 8</a>). Next: first run on the hardware.</p>
   </div>
 
   <section id="setup">
@@ -169,8 +169,10 @@
 <pre><span class="c"># 1. Install mamba: Miniforge (github.com/conda-forge/miniforge) or micromamba</span>
 <span class="c">#    (micromamba users: replace `mamba` with `micromamba` everywhere)</span>
 
-<span class="c"># 2. Clone</span>
+<span class="c"># 2. Clone, with the ORCA driver orca_core next to it (environment.yml installs it from there)</span>
 git clone https://github.com/erhell/RWRUMI.git
+git clone https://github.com/orcahand/orca_core.git external/orca_core
+git -C external/orca_core checkout e7a8540
 cd RWRUMI
 
 <span class="c"># 3. Create the environment from environment.yml</span>
@@ -200,19 +202,27 @@ source install/setup.zsh                              <span class="c"># or insta
       <div class="row"><span class="path">├── docs/index.html</span><span class="desc">This page, same content as the README</span><span class="pill done">exists</span></div>
       <div class="row"><span class="path">├── environment.yml</span><span class="desc">The shared environment (ROS 2 + all dependencies)</span><span class="pill done">exists</span></div>
       <div class="row"><span class="path">├── .gitignore</span><span class="desc"></span><span class="pill done">exists</span></div>
+      <div class="row"><span class="path">├── CAD/</span><span class="desc">Glove CAD (STEP) and its build scripts</span><span class="pill done">exists</span></div>
+      <div class="row"><span class="path">├── firmware/</span><span class="desc">Arduino sketch of the glove's XIAO sensor hub</span><span class="pill done">exists</span></div>
       <div class="row"><span class="path">└── src/</span><span class="desc">All ROS 2 packages</span><span class="pill done">exists</span></div>
-      <div class="row"><span class="path">    ├── rwrumi_description/</span><span class="desc">Robot model: URDF, meshes (incl. files copied from ORCA)</span><span class="pill planned">planned</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_description/</span><span class="desc">Glove v9e + ORCA v2: URDF, meshes (incl. files copied from ORCA), camera frames</span><span class="pill done">working</span></div>
       <div class="row"><span class="path">    │   ├── urdf/</span><span class="desc"></span><span></span></div>
       <div class="row"><span class="path">    │   ├── meshes/</span><span class="desc"></span><span></span></div>
+      <div class="row"><span class="path">    │   ├── config/</span><span class="desc">frames.yaml: where the ORCA sits in the glove</span><span></span></div>
+      <div class="row"><span class="path">    │   ├── scripts/</span><span class="desc">build_models.py: generates urdf/ and meshes/</span><span></span></div>
       <div class="row"><span class="path">    │   ├── LICENSE.orca</span><span class="desc">ORCA's license for the copied files</span><span></span></div>
       <div class="row"><span class="path">    │   └── SOURCE.md</span><span class="desc">Where copied files come from + what we changed</span><span></span></div>
-      <div class="row"><span class="path">    ├── rwrumi_interfaces/</span><span class="desc">Custom messages (e.g. TactileArray.msg)</span><span class="pill planned">planned</span></div>
-      <div class="row"><span class="path">    ├── rwrumi_camera/</span><span class="desc">OAK-D Pro: color, aligned depth, calibration, IMU</span><span class="pill done">working</span></div>
-      <div class="row"><span class="path">    ├── rwrumi_joint_sensors/</span><span class="desc">Joint sensor driver</span><span class="pill planned">planned</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_interfaces/</span><span class="desc">Custom messages (GloveRaw.msg)</span><span class="pill done">working</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_camera/</span><span class="desc">OAK-D Pro: color (+ JPEG), aligned depth, calibration, IMU</span><span class="pill done">working</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_joint_sensors/</span><span class="desc">Glove sensor hub (XIAO over USB): raw readings, joint angles, zeroing</span><span class="pill tbd">demo-tested</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_teleop/</span><span class="desc">Glove → ORCA joint commands</span><span class="pill tbd">demo-tested</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_orca/</span><span class="desc">Physical ORCA driver + one-time calibration</span><span class="pill tbd">mock-tested</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_viz/</span><span class="desc">Supervisor (starts/stops the parts), Foxglove bridge (foxglove-sdk) + layout</span><span class="pill tbd">demo-tested</span></div>
+      <div class="row"><span class="path">    ├── rwrumi_rviz/</span><span class="desc">RViz panel "RWRUMI control" (C++): parts, Zero glove, ORCA buttons, STOP ALL</span><span class="pill tbd">demo-tested</span></div>
       <div class="row"><span class="path">    ├── rwrumi_tactile/</span><span class="desc">Tactile sensor driver</span><span class="pill planned">planned</span></div>
       <div class="row"><span class="path">    ├── rwrumi_pose/</span><span class="desc">AprilTag global + relative pose (not yet tested with a printed tag)</span><span class="pill done">working</span></div>
       <div class="row"><span class="path">    ├── rwrumi_recorder/</span><span class="desc">Recording + bag → HDF5 export</span><span class="pill planned">planned</span></div>
-      <div class="row"><span class="path">    └── rwrumi_bringup/</span><span class="desc">Launch files, configs, RViz setup</span><span class="pill done">camera + localization</span></div>
+      <div class="row"><span class="path">    └── rwrumi_bringup/</span><span class="desc">Launch files, configs, RViz setup</span><span class="pill done">camera, localization, teleop</span></div>
     </div>
   </section>
 
@@ -241,7 +251,7 @@ ros2 pkg create --build-type ament_cmake  rwrumi_&lt;name&gt;   <span class="c">
       <li>Copy only the files you need from <a href="https://github.com/orcahand/orcahand_description">orcahand/orcahand_description</a> into <code>src/rwrumi_description/</code> (<code>urdf/</code> or <code>meshes/</code>). No submodule.</li>
       <li>Note the source (repo, commit, path) and every change you make in <code>SOURCE.md</code>.</li>
       <li>Keep <code>LICENSE.orca</code> next to the copied files (ORCA is MIT-licensed).</li>
-      <li>Current source version: commit <code>b9b349a2</code>, folder <code>v2/</code>, right hand.</li>
+      <li>Current source version: commit <code>78580a5</code>, folder <code>v2/</code>, right hand. The URDFs and meshes are generated by <code>src/rwrumi_description/scripts/build_models.py</code> (see <code>SOURCE.md</code>); don't edit them by hand.</li>
     </ul>
 
     <h3 class="step">Referencing files in code</h3>
@@ -302,13 +312,62 @@ ros2 service call /umi/pose/set_anchor std_srvs/srv/Trigger   <span class="c"># 
     </ul>
   </section>
 
+  <section id="teleop">
+    <h2>8. Glove → ORCA teleoperation</h2>
+    <p class="sub">The glove's 16 joint sensors drive the ORCA hand: the digital one in the viewer always, the physical one once you enable it. One RViz window opens:</p>
+    <ul class="rules">
+      <li><strong>Middle</strong>: the glove and the digital ORCA (the command) side by side and, once the ORCA driver runs, the physical hand's measured pose as a see-through ORCA on top of the digital one.</li>
+      <li><strong>Right</strong>: the camera's color and depth images.</li>
+      <li><strong>Left, panel "RWRUMI control"</strong> (RViz's <em>Displays</em> is the tab behind it): <em>Parts</em>, one row per part (glove, glove → ORCA, camera, AprilTag localization, ORCA driver) with a status light and Start/Stop; <em>Glove</em>: <strong>Zero glove</strong>; <em>ORCA hand</em>: <em>Enable ORCA</em>, <em>Disable ORCA</em>; <strong>STOP ALL</strong>.</li>
+    </ul>
+<pre>XIAO (USB) ─► glove ─► /umi/glove/joint_states ─► glove_to_orca ─► /umi/orca/joint_command ─► orca ─► ORCA hand
+                 └─► /umi/glove/raw                                                    /umi/orca/joint_states ◄┘
+OAK-D ─► oakd ─► /umi/camera/...
+supervisor: starts/stops the parts, /umi/control/...  ◄── RViz panel "RWRUMI control"</pre>
+    <h3 class="step">Start</h3>
+<pre>ros2 launch rwrumi_bringup teleop.launch.py                          <span class="c"># glove + camera, digital ORCA</span>
+ros2 launch rwrumi_bringup teleop.launch.py glove_demo:=true camera:=false   <span class="c"># no hardware at all</span>
+ros2 launch rwrumi_bringup teleop.launch.py orca:=true               <span class="c"># + the physical ORCA driver (starts disabled)</span></pre>
+    <p><code>camera</code>, <code>localization</code> and <code>orca</code> only choose which parts start right away: every part can be started and stopped later in the panel (a stopped camera frees the USB device). <em>Stop</em> on a part is like Ctrl+C for that node; the ORCA driver turns the torque off when it stops. <strong>STOP ALL</strong> stops every part (the ORCA first) and keeps the window. Closing RViz, or Ctrl+C in the launch terminal, stops everything and ends the launch. On macOS, RViz may report a crash (<code>Ogre::CocoaWindow</code>) while it closes; that is RViz itself and does not affect the launch. RViz keeps a rearranged window with Ctrl+S (into <code>src/rwrumi_bringup/rviz/teleop.rviz</code>); <code>python src/rwrumi_bringup/scripts/make_teleop_rviz.py</code> writes the default again.</p>
+    <p>Foxglove instead of RViz: <code>viewer:=foxglove</code>, then open <a href="https://foxglove.dev/download">Foxglove</a> → <em>Open connection</em> → <em>Foxglove WebSocket</em> → <code>ws://localhost:8765</code>, and import the layout <code>src/rwrumi_viz/config/teleop_layout.json</code> (<em>Layouts</em> → <em>Import from file</em>; needs a recent Foxglove version; it adds plots of every joint). There is no panel then; the parts are started and stopped with <code>ros2 service call /umi/control/&lt;part&gt;/start std_srvs/srv/Trigger</code> (and <code>stop</code>, <code>/umi/control/stop_all</code>).</p>
+    <p>Launch arguments: <code>glove_demo</code>, <code>glove_port</code> (empty: find the XIAO), <code>camera</code>, <code>fps</code>, <code>localization</code> (AprilTags; then TF <code>world</code> → <code>umi_base</code>), <code>orca</code>, <code>orca_mock</code>, <code>orca_port</code>, <code>viewer</code> (<code>rviz</code>, <code>foxglove</code>, <code>none</code>), <code>orca_placement</code> (<code>side</code>: the ORCA beside the glove, <code>overlay</code>: inside it on the shared joint axes).</p>
+    <h3 class="step">Zeroing the glove</h3>
+    <p>The glove's angles are its own joint angles, measured from a zero pose: ORCA's zero pose, fingers straight and together, thumb at rest. The glove zeroes itself on the first second after it starts; to set the zero again, hold the pose and press <strong>Zero glove</strong> (or <code>ros2 service call /umi/glove/zero std_srvs/srv/Trigger</code>). From the zero, each joint only shifts: the degrees come from the sensor's own scale (330° over the ADC range, 4:1 gear on the middle and ring MCP), not from a mapping onto the ORCA's ranges. The ORCA gets the same angles, kept within its joint limits. The thumb's last piece (<code>thumb_dip</code>) has no sensor: it is fixed at a 30° bend on the glove, and the glove reports 30°. Channels, directions and gears are in <code>src/rwrumi_joint_sensors/config/glove_v9e.yaml</code>.</p>
+    <h3 class="step">The physical ORCA</h3>
+    <p>The driver uses the provided orca_core (<code>../external/orca_core</code>, see <code>environment.yml</code>) with its own model files: <code>orca_core/models/v2/orcahand-right/config.yaml</code> and the <code>calibration.yaml</code> next to it, which orca_core's calibration script writes. Calibrate the hand once with orca_core's script (drives every joint, the wrist too, into its stops):</p>
+<pre>cd ../external/orca_core
+python scripts/calibrate.py orca_core/models/v2/orcahand-right/config.yaml</pre>
+    <p>The driver refuses to start without that file and never calibrates by itself. It starts <strong>disabled</strong> (torque untouched); <em>Enable ORCA</em> in the panel (it asks first; or <code>ros2 service call /umi/orca/enable std_srvs/srv/SetBool "{data: true}"</code>) makes it follow the glove, starting from where it is, at most 150 °/s. <em>Disable ORCA</em> turns the torque off. The wrist is held at 0°.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Topic / service</th><th>Type</th><th>Content</th></tr>
+        <tr><td><code>/umi/glove/raw</code></td><td><code>rwrumi_interfaces/GloveRaw</code></td><td>raw 12-bit readings: 16 joint sensors, 5 fingertip force sensors</td></tr>
+        <tr><td><code>/umi/glove/joint_states</code></td><td><code>sensor_msgs/JointState</code></td><td>glove angles (rad, ORCA joint names), from the zero pose</td></tr>
+        <tr><td><code>/umi/orca/joint_command</code></td><td><code>sensor_msgs/JointState</code></td><td>ORCA targets (rad, 17 joints), only while glove data arrives</td></tr>
+        <tr><td><code>/umi/orca/joint_states</code></td><td><code>sensor_msgs/JointState</code></td><td>the physical ORCA's measured angles</td></tr>
+        <tr><td><code>/umi/{glove,teleop,orca}/status</code></td><td><code>diagnostic_msgs/DiagnosticStatus</code></td><td>also on <code>/diagnostics</code></td></tr>
+        <tr><td><code>/umi/control/parts</code></td><td><code>diagnostic_msgs/DiagnosticArray</code></td><td>the supervisor's parts: running or not, their status</td></tr>
+        <tr><td><code>/umi/camera/color/image_raw/compressed</code></td><td><code>sensor_msgs/CompressedImage</code></td><td>JPEG, only while subscribed</td></tr>
+        <tr><td><code>/umi/glove/zero</code></td><td><code>std_srvs/Trigger</code></td><td>the pose held now becomes ORCA's zero pose (0° for every joint)</td></tr>
+        <tr><td><code>/umi/orca/enable</code></td><td><code>std_srvs/SetBool</code></td><td><code>true</code>: follow the glove, <code>false</code>: torque off</td></tr>
+        <tr><td><code>/umi/control/&lt;part&gt;/{start,stop}</code>, <code>/umi/control/stop_all</code></td><td><code>std_srvs/Trigger</code></td><td>parts: <code>glove</code>, <code>teleop</code>, <code>camera</code>, <code>localization</code>, <code>orca</code></td></tr>
+      </table>
+    </div>
+    <ul class="rules">
+      <li>Tests: <code>python -m pytest src/rwrumi_joint_sensors/test src/rwrumi_teleop/test src/rwrumi_orca/test src/rwrumi_viz/test</code> (after <code>source install/setup.bash</code>).</li>
+      <li>The panel is <code>src/rwrumi_rviz/src/control_panel.cpp</code>, the supervisor <code>src/rwrumi_viz/rwrumi_viz/supervisor.py</code>; the launch file lists the parts.</li>
+      <li>The RViz window is generated by <code>src/rwrumi_bringup/scripts/make_teleop_rviz.py</code>, the Foxglove layout by <code>src/rwrumi_viz/scripts/make_layout.py</code>.</li>
+    </ul>
+  </section>
+
   <section id="decisions">
     <h2>Open decisions</h2>
     <ul class="todo">
       <li><s>Camera</s>: OAK-D Pro</li>
       <li>Tracking without visible tags (visual-inertial odometry / SLAM)</li>
       <li>Object detection model and output format</li>
-      <li>Joint sensor hardware and interface</li>
+      <li><s>Joint sensors</s>: Bourns 3382H rotary sensors on the glove, XIAO sensor hub over USB</li>
+      <li><s>Glove calibration</s>: zero pose + the sensors' own scale (no mapping onto the ORCA's ranges)</li>
       <li>Tactile sensor hardware and message format</li>
       <li>Dataset format (episode structure, sampling rate)</li>
     </ul>

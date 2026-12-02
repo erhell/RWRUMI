@@ -20,6 +20,8 @@ dependencies:
   - ros-humble-xacro
   - ros-humble-joint-state-publisher
   - ros-humble-joint-state-publisher-gui
+  # glove sensor hub (XIAO over USB serial)
+  - pyserial=3.5
   # build tools
   - colcon-common-extensions=0.3
   - setuptools<80             # setuptools 80+ breaks colcon --symlink-install for Python packages
@@ -33,3 +35,10 @@ dependencies:
   - pip
   - pip:
       - depthai==2.34.0.0     # v2 API, same major version as rwr_system
+      # ORCA hand driver: the provided orca_core repo (github.com/orcahand/orca_core, commit e7a8540),
+      # cloned next to this repo as ../external/orca_core. Editable, so its scripts (calibrate.py,
+      # tension.py, ...) and the calibration.yaml they write next to the model config are the ones used.
+      - -e ../external/orca_core
+      # Foxglove websocket server used by rwrumi_viz/foxglove_bridge. RoboStack's
+      # ros-humble-foxglove-bridge is only built for Python 3.11 and 3.14, not 3.12.
+      - foxglove-sdk==0.32.0

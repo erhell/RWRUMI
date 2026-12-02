@@ -2,15 +2,24 @@
 <package format="3">
   <name>rwrumi_bringup</name>
   <version>0.1.0</version>
-  <description>Launch files, configs and RViz setup for the UMI device.</description>
+  <description>Launch files, configs and RViz setup for the UMI device and the glove -> ORCA teleoperation.</description>
   <maintainer email="noreply@example.com">RWR Team 4</maintainer>
   <license>MIT</license>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <exec_depend>rwrumi_rviz</exec_depend>
   <exec_depend>rwrumi_camera</exec_depend>
   <exec_depend>rwrumi_pose</exec_depend>
+  <exec_depend>rwrumi_description</exec_depend>
+  <exec_depend>rwrumi_joint_sensors</exec_depend>
+  <exec_depend>rwrumi_teleop</exec_depend>
+  <exec_depend>rwrumi_orca</exec_depend>
+  <exec_depend>rwrumi_viz</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>

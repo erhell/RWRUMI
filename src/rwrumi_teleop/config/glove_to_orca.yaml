@@ -1,0 +1,22 @@
+# Glove angle -> ORCA joint target, per joint (orca_core names and degrees):
+#   orca = clamp(scale * glove + offset_deg, ORCA range of motion)
+# The glove v9e is built on ORCA v2's joint axes, so the default is 1:1. Once the glove has its
+# real calibration (next iteration), use scale/offset here only for retargeting on top of it.
+# The wrist has no glove sensor: it is held at the node's `wrist_deg` parameter (default 0).
+joints:
+  thumb_cmc:  {scale: 1.0, offset_deg: 0.0}
+  thumb_abd:  {scale: 1.0, offset_deg: 0.0}
+  thumb_mcp:  {scale: 1.0, offset_deg: 0.0}
+  thumb_dip:  {scale: 1.0, offset_deg: 0.0}
+  index_abd:  {scale: 1.0, offset_deg: 0.0}
+  index_mcp:  {scale: 1.0, offset_deg: 0.0}
+  index_pip:  {scale: 1.0, offset_deg: 0.0}
+  middle_abd: {scale: 1.0, offset_deg: 0.0}
+  middle_mcp: {scale: 1.0, offset_deg: 0.0}
+  middle_pip: {scale: 1.0, offset_deg: 0.0}
+  ring_abd:   {scale: 1.0, offset_deg: 0.0}
+  ring_mcp:   {scale: 1.0, offset_deg: 0.0}
+  ring_pip:   {scale: 1.0, offset_deg: 0.0}
+  pinky_abd:  {scale: 1.0, offset_deg: 0.0}
+  pinky_mcp:  {scale: 1.0, offset_deg: 0.0}
+  pinky_pip:  {scale: 1.0, offset_deg: 0.0}

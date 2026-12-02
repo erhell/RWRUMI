@@ -1,0 +1,6 @@
+# Only for scripts/build_models.py (run in a throwaway venv, not in the ROS environment)
+trimesh==5.2.2
+numpy
+scipy
+networkx
+fast_simplification

@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Publishes the camera pose in the tag-defined world and relative to a settable anchor."""
+"""Publishes the camera pose in the tag-defined world and relative to a settable anchor.
+
+TF: world -> camera_frame by default. With `base_frame` set (e.g. umi_base, when the glove model
+already places the camera frame below umi_base), it publishes world -> base_frame instead, using
+the fixed camera_frame -> base_frame transform from TF, so the tree keeps a single parent.
+"""
 
 import cv2
 import numpy as np
 import rclpy
+import rclpy.time
 from diagnostic_msgs.msg import DiagnosticStatus, KeyValue
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from rclpy.executors import ExternalShutdownException
@@ -11,7 +17,7 @@ from rclpy.node import Node
 from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image
 from std_srvs.srv import Trigger
-from tf2_ros import TransformBroadcaster
+from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
 
 from rwrumi_pose.tag_localizer import (
     TagLocalizer,
@@ -61,6 +67,11 @@ class TagLocalizerNode(Node):
         self.max_reprojection_px = float(self.declare_parameter("max_reprojection_px", 3.0).value)
         self.max_ambiguity = float(self.declare_parameter("max_ambiguity", 0.6).value)
         self.prior_timeout_s = float(self.declare_parameter("prior_timeout_s", 0.5).value)
+        self.base_frame = str(self.declare_parameter("base_frame", "").value)
+        self.T_camera_base = None
+        if self.base_frame:
+            self.tf_buffer = Buffer()
+            self.tf_listener = TransformListener(self.tf_buffer, self)
 
         self.localizer = None
         self.camera_info_key = None
@@ -128,14 +139,40 @@ class TagLocalizerNode(Node):
         T_anchor_camera = invert_transform(self.T_world_anchor) @ T_world_camera
         self.relative_pub.publish(pose_message(T_anchor_camera, stamp, "umi_anchor"))
 
+        child, T_world_child = self.camera_frame, T_world_camera
+        if self.base_frame:
+            T_camera_base = self.camera_to_base()
+            if T_camera_base is None:
+                return
+            child, T_world_child = self.base_frame, T_world_camera @ T_camera_base
+        tf_pose = pose_message(T_world_child, stamp, self.world_frame)
         transform = TransformStamped()
-        transform.header = pose.header
-        transform.child_frame_id = self.camera_frame
-        transform.transform.translation.x = pose.pose.position.x
-        transform.transform.translation.y = pose.pose.position.y
-        transform.transform.translation.z = pose.pose.position.z
-        transform.transform.rotation = pose.pose.orientation
+        transform.header = tf_pose.header
+        transform.child_frame_id = child
+        transform.transform.translation.x = tf_pose.pose.position.x
+        transform.transform.translation.y = tf_pose.pose.position.y
+        transform.transform.translation.z = tf_pose.pose.position.z
+        transform.transform.rotation = tf_pose.pose.orientation
         self.tf_broadcaster.sendTransform(transform)
+
+    def camera_to_base(self):
+        """Fixed pose of base_frame in camera_frame (looked up once, it is a rigid mount)."""
+        if self.T_camera_base is None:
+            try:
+                t = self.tf_buffer.lookup_transform(self.camera_frame, self.base_frame, rclpy.time.Time())
+            except TransformException as e:
+                self.get_logger().warn(f"waiting for TF {self.camera_frame} -> {self.base_frame}: {e}",
+                                       throttle_duration_sec=5.0)
+                return None
+            q = t.transform.rotation
+            x, y, z, w = q.x, q.y, q.z, q.w
+            T = np.eye(4)
+            T[:3, :3] = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+            T[:3, 3] = [t.transform.translation.x, t.transform.translation.y, t.transform.translation.z]
+            self.T_camera_base = T
+        return self.T_camera_base
 
     def publish_status(self, result, stamp) -> None:
         status = DiagnosticStatus()

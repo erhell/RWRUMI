@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""OAK-D Pro driver: publishes synced color and aligned depth, calibration and raw IMU."""
+"""OAK-D Pro driver: publishes synced color and aligned depth, calibration and raw IMU.
+
+Also publishes the color image as JPEG on /umi/camera/color/image_raw/compressed (only while
+something subscribes), which is what the Foxglove viewer shows.
+"""
 
 from datetime import timedelta
 
+import cv2
 import depthai as dai
 import numpy as np
 import rclpy
@@ -10,7 +15,7 @@ from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import CameraInfo, Image, Imu
+from sensor_msgs.msg import CameraInfo, CompressedImage, Image, Imu
 
 WIDTH = 960
 HEIGHT = 540
@@ -106,9 +111,11 @@ class OakdNode(Node):
         self.mxid = str(self.declare_parameter("mxid", "").value)
         self.frame_id = str(self.declare_parameter("frame_id", "umi_camera_optical_frame").value)
         self.imu_frame_id = str(self.declare_parameter("imu_frame_id", "umi_camera_imu_frame").value)
+        self.jpeg_quality = int(self.declare_parameter("jpeg_quality", 80).value)
 
         qos = qos_profile_sensor_data
         self.color_pub = self.create_publisher(Image, "/umi/camera/color/image_raw", qos)
+        self.jpeg_pub = self.create_publisher(CompressedImage, "/umi/camera/color/image_raw/compressed", qos)
         self.color_info_pub = self.create_publisher(CameraInfo, "/umi/camera/color/camera_info", qos)
         self.depth_pub = self.create_publisher(Image, "/umi/camera/depth/image_raw", qos)
         self.depth_info_pub = self.create_publisher(CameraInfo, "/umi/camera/depth/camera_info", qos)
@@ -124,7 +131,14 @@ class OakdNode(Node):
         depth = group["depth"]
         camera_info.header.stamp = self.to_ros_time(color.getTimestamp())
         header = camera_info.header
-        self.color_pub.publish(make_image(color.getCvFrame(), "bgr8", header))
+        bgr = color.getCvFrame()
+        self.color_pub.publish(make_image(bgr, "bgr8", header))
+        if self.jpeg_pub.get_subscription_count() > 0:
+            ok, jpeg = cv2.imencode(".jpg", bgr, [cv2.IMWRITE_JPEG_QUALITY, self.jpeg_quality])
+            if ok:
+                msg = CompressedImage(header=header, format="jpeg")
+                msg.data.frombytes(jpeg.tobytes())
+                self.jpeg_pub.publish(msg)
         self.depth_pub.publish(make_image(depth.getFrame(), "16UC1", header))
         self.color_info_pub.publish(camera_info)
         self.depth_info_pub.publish(camera_info)

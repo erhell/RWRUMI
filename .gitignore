@@ -7,6 +7,9 @@ log/
 __pycache__/
 *.pyc
 
+# macOS
+.DS_Store
+
 # CAD exports: too large for git, share them outside the repo
 *.step
 *.stp

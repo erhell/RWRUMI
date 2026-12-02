@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rwrumi_rviz</name>
+  <version>0.1.0</version>
+  <description>RViz panel "RWRUMI control": start/stop the parts of the teleop setup, zero and calibrate the glove, enable/disable the ORCA, STOP ALL.</description>
+  <maintainer email="noreply@example.com">RWR Team 4</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rviz_common</depend>
+  <depend>pluginlib</depend>
+  <depend>std_srvs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>qtbase5-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

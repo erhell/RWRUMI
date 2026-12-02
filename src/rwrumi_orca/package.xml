@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rwrumi_orca</name>
+  <version>0.1.0</version>
+  <description>ORCA hand driver on the provided orca_core: follows joint commands once enabled, publishes measured joint states.</description>
+  <maintainer email="noreply@example.com">RWR Team 4</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <!-- orca_core: the provided repo ../external/orca_core, installed by environment.yml -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

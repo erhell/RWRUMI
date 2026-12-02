@@ -1,0 +1,5 @@
+<library path="rwrumi_rviz">
+  <class name="rwrumi_rviz/ControlPanel" type="rwrumi_rviz::ControlPanel" base_class_type="rviz_common::Panel">
+    <description>RWRUMI control: start/stop the parts of the teleop setup, glove zero and calibration, ORCA enable/disable, STOP ALL.</description>
+  </class>
+</library>

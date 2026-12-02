@@ -1,0 +1,42 @@
+# Glove v9e sensors -> joint angles (orca_core joint names and sign conventions, degrees).
+#
+# Wiring: thumb on mux channels C0-C3, then index, middle, ring, little (each finger: spread, MCP,
+# PIP), as in teammates/glove_to_orca (calibration format /2). Note that the comment at the top of
+# the XIAO sketch still lists the older index-first order; the wiring is what counts.
+#
+# The glove is zeroed by holding it in ORCA's zero pose (fingers straight and together, thumb at
+# rest) when the node starts, or with "Zero glove" in the RViz panel (the "zero" service) later.
+# From there each joint is shifted by its zero only; the scale is the sensor's own (no mapping
+# onto the ORCA's ranges):
+#   angle = zero_angle + direction * (raw - raw_at_zero) * sensor_degrees / adc_max / gear_ratio
+#
+#   direction   +1 or -1: which way the reading moves when the joint bends toward the top of its
+#               ORCA range (flexion; for finger spread: away from the thumb). From the teammate's
+#               last quick calibration (2026-12-02); a joint that moves the wrong way: flip it here.
+#   gear_ratio  middle and ring MCP turn their sensor through a 128:32 gear (4x).
+#   zero_angle  the joint's angle in the zero pose (default 0).
+#   fixed       report this angle instead of reading the sensor (for a broken or unused sensor).
+
+sensor_degrees: 330.0   # Bourns 3382H: 330 deg electrical over the ADC range
+adc_max: 4095
+
+joints:
+  thumb_cmc:  {channel: 0,  direction: -1}
+  thumb_abd:  {channel: 1,  direction: -1}
+  thumb_mcp:  {channel: 2,  direction: 1}
+  thumb_dip:  {channel: 3,  fixed: 30.0}     # 2026-12-02: the thumb's last piece is fixed at a 30 deg bend, no sensor
+  index_abd:  {channel: 4,  direction: 1}    # 2026-12-02: opposite to the other spreads on this glove (checked by the user)
+  index_mcp:  {channel: 5,  direction: -1}
+  index_pip:  {channel: 6,  direction: 1}
+  middle_abd: {channel: 7,  direction: -1}
+  middle_mcp: {channel: 8,  direction: 1, gear_ratio: 4.0}
+  middle_pip: {channel: 9,  direction: -1}
+  ring_abd:   {channel: 10, direction: -1}
+  ring_mcp:   {channel: 11, direction: 1, gear_ratio: 4.0}
+  ring_pip:   {channel: 12, direction: -1}
+  pinky_abd:  {channel: 13, direction: -1}
+  pinky_mcp:  {channel: 14, direction: 1}
+  pinky_pip:  {channel: 15, direction: -1}
+
+# Force sensors (FSR) in the order the XIAO sends them (pins A1..A5).
+forces: [thumb, index, middle, ring, pinky]
