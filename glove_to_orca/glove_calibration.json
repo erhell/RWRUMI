@@ -1,0 +1,274 @@
+{
+  "format": "glove-orca-calibration/2",
+  "created": "2026-12-03T13:57:53",
+  "routine": "default",
+  "orca_rom_source": "built-in table from orca_core 0.14.0 (v2 shared.yaml)",
+  "xiao_firmware": "1.3",
+  "board": {
+    "HZ": 100,
+    "AVG": 10,
+    "PRESC": 4,
+    "SAMP": 4,
+    "SETTLE": 10
+  },
+  "joints": {
+    "thumb_cmc": {
+      "channel": 0,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": -3.1,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -40.86,
+        29.43
+      ]
+    },
+    "thumb_abd": {
+      "channel": 1,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": 0.0,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -14.72,
+        53.97
+      ]
+    },
+    "thumb_mcp": {
+      "channel": 2,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": 19.4,
+      "direction": 1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -21.26,
+        103.93
+      ]
+    },
+    "thumb_dip": {
+      "channel": 3,
+      "available": true,
+      "mode": "fixed",
+      "angle": 40.0,
+      "rom": [
+        -12.57,
+        106.29
+      ]
+    },
+    "index_abd": {
+      "channel": 4,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2396.7,
+      "zero_angle": 4.7,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -22.07,
+        28.64
+      ]
+    },
+    "index_mcp": {
+      "channel": 5,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": 0.3,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -22.75,
+        103.69
+      ]
+    },
+    "index_pip": {
+      "channel": 6,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": 0.0,
+      "direction": 1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -9.01,
+        106.43
+      ]
+    },
+    "middle_abd": {
+      "channel": 7,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2111.7,
+      "zero_angle": 0.2,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -28.6,
+        24.72
+      ]
+    },
+    "middle_mcp": {
+      "channel": 8,
+      "available": true,
+      "mode": "stops",
+      "raw_extend": 258.6,
+      "raw_flex": 3850.8,
+      "stops": [
+        -5.0,
+        68.0
+      ],
+      "gear_ratio": 4.0,
+      "deg_per_count": 0.080586,
+      "travel_deg": 289.5,
+      "rom": [
+        -24.91,
+        100.0
+      ]
+    },
+    "middle_pip": {
+      "channel": 9,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": -2.7,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -12.5,
+        106.93
+      ]
+    },
+    "ring_abd": {
+      "channel": 10,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2093.1,
+      "zero_angle": -8.3,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -27.31,
+        21.48
+      ]
+    },
+    "ring_mcp": {
+      "channel": 11,
+      "available": true,
+      "mode": "stops",
+      "raw_extend": 299.4,
+      "raw_flex": 3877.0,
+      "stops": [
+        -5.0,
+        68.0
+      ],
+      "gear_ratio": 4.0,
+      "deg_per_count": 0.080586,
+      "travel_deg": 288.3,
+      "rom": [
+        -23.74,
+        101.55
+      ]
+    },
+    "ring_pip": {
+      "channel": 12,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": -2.7,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -12.8,
+        104.21
+      ]
+    },
+    "pinky_abd": {
+      "channel": 13,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2110.8,
+      "zero_angle": -15.9,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -30.86,
+        27.76
+      ]
+    },
+    "pinky_mcp": {
+      "channel": 14,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": -0.5,
+      "direction": 1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -21.4,
+        100.76
+      ]
+    },
+    "pinky_pip": {
+      "channel": 15,
+      "available": true,
+      "mode": "zero",
+      "raw_zero": 2047.5,
+      "zero_angle": 0.0,
+      "direction": -1,
+      "deg_per_count": 0.080586,
+      "rom": [
+        -12.62,
+        108.4
+      ]
+    }
+  },
+  "forces": {
+    "thumb": {
+      "pin": "A1",
+      "index": 0,
+      "available": true,
+      "rest_mean": 10.8,
+      "rest_noise": 0.56,
+      "offset": 20.9
+    },
+    "index": {
+      "pin": "A2",
+      "index": 1,
+      "available": true,
+      "rest_mean": 11.4,
+      "rest_noise": 0.52,
+      "offset": 21.4
+    },
+    "middle": {
+      "pin": "A3",
+      "index": 2,
+      "available": true,
+      "rest_mean": 11.5,
+      "rest_noise": 0.55,
+      "offset": 21.5
+    },
+    "ring": {
+      "pin": "A4",
+      "index": 3,
+      "available": true,
+      "rest_mean": 11.5,
+      "rest_noise": 0.55,
+      "offset": 21.5
+    },
+    "pinky": {
+      "pin": "A5",
+      "index": 4,
+      "available": true,
+      "rest_mean": 11.4,
+      "rest_noise": 0.56,
+      "offset": 21.4
+    }
+  },
+  "encoder_sign": -1
+}

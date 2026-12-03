@@ -1,0 +1,697 @@
+{
+ "source": "Glove_v9e.stp",
+ "units": "mm",
+ "glove": {
+  "links": [
+   "camera",
+   "palm",
+   "index_pp",
+   "index_ap",
+   "index_dp",
+   "middle_pp",
+   "middle_gear",
+   "middle_ap",
+   "middle_dp",
+   "ring_pp",
+   "ring_gear",
+   "ring_ap",
+   "ring_dp",
+   "pinky_pp",
+   "pinky_ap",
+   "pinky_dp",
+   "thumb_tp",
+   "thumb_ap",
+   "thumb_pp",
+   "thumb_dp"
+  ],
+  "joints": [
+   {
+    "joint": "index_abd",
+    "parent": "palm",
+    "child": "index_ap",
+    "p": [
+     -43.9495,
+     167.6917,
+     109.5112
+    ],
+    "u": [
+     0.085832,
+     -0.049194,
+     -0.995094
+    ],
+    "q0": 4.7,
+    "ratio": 1.0
+   },
+   {
+    "joint": "index_mcp",
+    "parent": "index_ap",
+    "child": "index_pp",
+    "p": [
+     -53.0274,
+     180.6456,
+     24.1191
+    ],
+    "u": [
+     -0.990969,
+     -0.107495,
+     -0.080162
+    ],
+    "q0": 0.3,
+    "ratio": 1.0
+   },
+   {
+    "joint": "index_pip",
+    "parent": "index_pp",
+    "child": "index_dp",
+    "p": [
+     -56.9681,
+     217.4599,
+     23.4666
+    ],
+    "u": [
+     -0.990969,
+     -0.107495,
+     -0.080162
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_abd",
+    "parent": "palm",
+    "child": "middle_ap",
+    "p": [
+     -15.3521,
+     178.138,
+     110.8033
+    ],
+    "u": [
+     0.0,
+     -0.064543,
+     -0.997915
+    ],
+    "q0": 0.2,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_mcp",
+    "parent": "middle_ap",
+    "child": "middle_pp",
+    "p": [
+     -15.3627,
+     191.9946,
+     26.5182
+    ],
+    "u": [
+     -1.0,
+     -0.000219,
+     -9e-05
+    ],
+    "q0": 0.3,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_pip",
+    "parent": "middle_pp",
+    "child": "middle_dp",
+    "p": [
+     -5.004,
+     232.0113,
+     25.7589
+    ],
+    "u": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_abd",
+    "parent": "palm",
+    "child": "ring_ap",
+    "p": [
+     12.821,
+     170.8836,
+     110.1524
+    ],
+    "u": [
+     -0.087156,
+     -0.064297,
+     -0.994118
+    ],
+    "q0": -8.3,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_mcp",
+    "parent": "ring_ap",
+    "child": "ring_pp",
+    "p": [
+     5.572,
+     184.7835,
+     26.1809
+    ],
+    "u": [
+     -0.996204,
+     0.005393,
+     0.086885
+    ],
+    "q0": 0.3,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_pip",
+    "parent": "ring_pp",
+    "child": "ring_dp",
+    "p": [
+     16.0362,
+     224.7187,
+     24.517
+    ],
+    "u": [
+     -0.996195,
+     0.005625,
+     0.086974
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "pinky_abd",
+    "parent": "palm",
+    "child": "pinky_ap",
+    "p": [
+     41.7444,
+     162.7027,
+     106.3385
+    ],
+    "u": [
+     -0.189862,
+     -0.07819,
+     -0.978692
+    ],
+    "q0": -15.9,
+    "ratio": 1.0
+   },
+   {
+    "joint": "pinky_mcp",
+    "parent": "pinky_ap",
+    "child": "pinky_pp",
+    "p": [
+     41.1933,
+     172.3293,
+     20.1343
+    ],
+    "u": [
+     -0.978145,
+     0.101128,
+     0.181677
+    ],
+    "q0": -0.5,
+    "ratio": 1.0
+   },
+   {
+    "joint": "pinky_pip",
+    "parent": "pinky_pp",
+    "child": "pinky_dp",
+    "p": [
+     44.0109,
+     203.1532,
+     18.1469
+    ],
+    "u": [
+     -0.978145,
+     0.101128,
+     0.181677
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_cmc",
+    "parent": "palm",
+    "child": "thumb_tp",
+    "p": [
+     -62.2904,
+     156.3485,
+     31.0086
+    ],
+    "u": [
+     0.567612,
+     -0.753921,
+     -0.330785
+    ],
+    "q0": -3.1,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_abd",
+    "parent": "thumb_tp",
+    "child": "thumb_ap",
+    "p": [
+     -80.1647,
+     92.2666,
+     6.5486
+    ],
+    "u": [
+     0.804883,
+     0.592656,
+     0.030369
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_mcp",
+    "parent": "thumb_ap",
+    "child": "thumb_pp",
+    "p": [
+     -25.3591,
+     121.0496,
+     -24.5471
+    ],
+    "u": [
+     0.808667,
+     -0.505754,
+     -0.30045
+    ],
+    "q0": 19.4,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_dip",
+    "parent": "thumb_pp",
+    "child": "thumb_dp",
+    "p": [
+     -28.4254,
+     139.6225,
+     -50.751
+    ],
+    "u": [
+     0.808667,
+     -0.505754,
+     -0.30045
+    ],
+    "q0": 0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_mcp",
+    "parent": "middle_ap",
+    "child": "middle_gear",
+    "p": [
+     -2.4828,
+     252.2389,
+     65.7292
+    ],
+    "u": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "q0": 0.3,
+    "ratio": -4.0
+   },
+   {
+    "joint": "ring_mcp",
+    "parent": "ring_ap",
+    "child": "ring_gear",
+    "p": [
+     22.1379,
+     244.9221,
+     64.1116
+    ],
+    "u": [
+     -0.996195,
+     0.005625,
+     0.086974
+    ],
+    "q0": 0.3,
+    "ratio": -4.0
+   }
+  ]
+ },
+ "orca": {
+  "links": [
+   "orca:right_carpals",
+   "orca:right_pinky_ap",
+   "orca:right_pinky_pp",
+   "orca:right_pinky_dp",
+   "orca:right_ring_ap",
+   "orca:right_ring_pp",
+   "orca:right_ring_dp",
+   "orca:right_middle_ap",
+   "orca:right_middle_pp",
+   "orca:right_middle_dp",
+   "orca:right_index_ap",
+   "orca:right_index_pp",
+   "orca:right_index_dp",
+   "orca:right_thumb_tp",
+   "orca:right_thumb_ap",
+   "orca:right_thumb_pp",
+   "orca:right_thumb_dp"
+  ],
+  "joints": [
+   {
+    "joint": "pinky_abd",
+    "parent": "orca:right_carpals",
+    "child": "orca:right_pinky_ap",
+    "p": [
+     26.0077,
+     156.1771,
+     25.1117
+    ],
+    "u": [
+     -0.189744,
+     -0.078203,
+     -0.978714
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "pinky_mcp",
+    "parent": "orca:right_pinky_ap",
+    "child": "orca:right_pinky_pp",
+    "p": [
+     32.017,
+     172.5399,
+     21.6174
+    ],
+    "u": [
+     -0.917619,
+     0.368701,
+     0.148439
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "pinky_pip",
+    "parent": "orca:right_pinky_pp",
+    "child": "orca:right_pinky_dp",
+    "p": [
+     43.0334,
+     201.3319,
+     18.2029
+    ],
+    "u": [
+     -0.917619,
+     0.368701,
+     0.148439
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_abd",
+    "parent": "orca:right_carpals",
+    "child": "orca:right_ring_ap",
+    "p": [
+     5.6633,
+     165.6377,
+     28.4152
+    ],
+    "u": [
+     -0.087052,
+     -0.064196,
+     -0.994133
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_mcp",
+    "parent": "orca:right_ring_ap",
+    "child": "orca:right_ring_pp",
+    "p": [
+     8.3404,
+     184.5673,
+     25.9525
+    ],
+    "u": [
+     -0.985801,
+     0.149393,
+     0.076676
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "ring_pip",
+    "parent": "orca:right_ring_pp",
+    "child": "orca:right_ring_dp",
+    "p": [
+     14.2583,
+     224.1634,
+     24.8892
+    ],
+    "u": [
+     -0.985801,
+     0.149393,
+     0.076676
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_abd",
+    "parent": "orca:right_carpals",
+    "child": "orca:right_middle_ap",
+    "p": [
+     -15.3587,
+     172.8488,
+     28.7547
+    ],
+    "u": [
+     0.000104,
+     -0.064346,
+     -0.997928
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_mcp",
+    "parent": "orca:right_middle_ap",
+    "child": "orca:right_middle_pp",
+    "p": [
+     -15.4299,
+     191.9944,
+     26.5182
+    ],
+    "u": [
+     -0.999993,
+     -0.003703,
+     0.000135
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "middle_pip",
+    "parent": "orca:right_middle_pp",
+    "child": "orca:right_middle_dp",
+    "p": [
+     -15.5782,
+     232.04,
+     25.9402
+    ],
+    "u": [
+     -0.999993,
+     -0.003703,
+     0.000135
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "index_abd",
+    "parent": "orca:right_carpals",
+    "child": "orca:right_index_ap",
+    "p": [
+     -36.8833,
+     163.6322,
+     27.5266
+    ],
+    "u": [
+     0.085919,
+     -0.048904,
+     -0.995101
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "index_mcp",
+    "parent": "orca:right_index_ap",
+    "child": "orca:right_index_pp",
+    "p": [
+     -40.2377,
+     181.9758,
+     25.3305
+    ],
+    "u": [
+     -0.979261,
+     -0.188089,
+     -0.075307
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "index_pip",
+    "parent": "orca:right_index_pp",
+    "child": "orca:right_index_dp",
+    "p": [
+     -47.1555,
+     218.3437,
+     24.4533
+    ],
+    "u": [
+     -0.979261,
+     -0.188089,
+     -0.075307
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_cmc",
+    "parent": "orca:right_carpals",
+    "child": "orca:right_thumb_tp",
+    "p": [
+     -37.9975,
+     124.0445,
+     16.8475
+    ],
+    "u": [
+     0.568445,
+     -0.753237,
+     -0.330915
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_abd",
+    "parent": "orca:right_thumb_tp",
+    "child": "orca:right_thumb_ap",
+    "p": [
+     -36.8305,
+     123.6772,
+     8.054
+    ],
+    "u": [
+     0.812753,
+     0.576554,
+     0.083778
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_mcp",
+    "parent": "orca:right_thumb_ap",
+    "child": "orca:right_thumb_pp",
+    "p": [
+     -40.4057,
+     132.5413,
+     -18.2642
+    ],
+    "u": [
+     0.812141,
+     -0.510618,
+     -0.282305
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   },
+   {
+    "joint": "thumb_dip",
+    "parent": "orca:right_thumb_pp",
+    "child": "orca:right_thumb_dp",
+    "p": [
+     -45.0609,
+     141.8723,
+     -48.534
+    ],
+    "u": [
+     0.812141,
+     -0.510618,
+     -0.282305
+    ],
+    "q0": 0.0,
+    "ratio": 1.0
+   }
+  ]
+ },
+ "orca_roms": {
+  "thumb_cmc": [
+   -40.86,
+   29.43
+  ],
+  "thumb_abd": [
+   -14.72,
+   53.97
+  ],
+  "thumb_mcp": [
+   -21.26,
+   103.93
+  ],
+  "thumb_dip": [
+   -12.57,
+   106.29
+  ],
+  "index_abd": [
+   -22.07,
+   28.64
+  ],
+  "index_mcp": [
+   -22.75,
+   103.69
+  ],
+  "index_pip": [
+   -9.01,
+   106.43
+  ],
+  "middle_abd": [
+   -28.6,
+   24.72
+  ],
+  "middle_mcp": [
+   -24.91,
+   100.0
+  ],
+  "middle_pip": [
+   -12.5,
+   106.93
+  ],
+  "ring_abd": [
+   -27.31,
+   21.48
+  ],
+  "ring_mcp": [
+   -23.74,
+   101.55
+  ],
+  "ring_pip": [
+   -12.8,
+   104.21
+  ],
+  "pinky_abd": [
+   -30.86,
+   27.76
+  ],
+  "pinky_mcp": [
+   -21.4,
+   100.76
+  ],
+  "pinky_pip": [
+   -12.62,
+   108.4
+  ]
+ }
+}

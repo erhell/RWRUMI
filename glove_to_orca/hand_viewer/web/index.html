@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glove v9e live</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #eef0f3; font: 13px/1.35 system-ui, sans-serif; color: #222; }
+  #view { position: absolute; inset: 0 330px 0 0; }
+  #panel { position: absolute; top: 0; right: 0; bottom: 0; width: 330px; overflow-y: auto; background: #fff;
+           border-left: 1px solid #d8dbe0; padding: 12px 14px; box-sizing: border-box; }
+  h1 { font-size: 15px; margin: 0 0 6px; }
+  #status { padding: 6px 8px; border-radius: 6px; background: #f3f4f6; margin-bottom: 10px; }
+  #status.live { background: #e3f6e8; } #status.demo { background: #fff4d6; } #status.err { background: #fde5e5; }
+  .row { display: grid; grid-template-columns: 82px 1fr 52px; align-items: center; gap: 6px; margin: 2px 0; }
+  .row.na { opacity: .35; }
+  .bar { position: relative; height: 10px; background: #eceef1; border-radius: 5px; }
+  .bar .zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: #888; }
+  .bar .dot { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 5px; background: #2f6fde; }
+  .val { text-align: right; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #666; margin: 12px 0 4px; }
+  label { display: block; margin: 3px 0; }
+  input[type=range] { width: 100%; margin: 0; }
+  .fbar { height: 10px; background: #e2553a; border-radius: 5px; }
+  .hint { color: #777; font-size: 12px; margin-top: 10px; }
+  button { font: inherit; padding: 3px 8px; margin: 2px 4px 2px 0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>Glove v9e live</h1>
+  <div id="status">loading model…</div>
+  <h2>Show</h2>
+  <label><input type="checkbox" id="showGlove" checked> Glove (Glove_v9e.stp)</label>
+  <label><input type="checkbox" id="showCamera"> Camera arm and camera</label>
+  <label>ORCA v2 hand (same angles):
+    <select id="orcaMode">
+      <option value="side" selected>next to the glove</option>
+      <option value="ghost">on top of the glove (ghost)</option>
+      <option value="off">hidden</option>
+    </select></label>
+  <label><input type="checkbox" id="manual"> Pose by hand with the sliders</label>
+  <div>
+    <button id="viewIso">3/4</button><button id="viewBack">Back</button><button id="viewSide">Side</button><button id="viewPalm">Palm</button>
+    <button id="resetPose">CAD pose</button>
+  </div>
+  <h2>Joints (orca_core degrees)</h2>
+  <div id="joints"></div>
+  <h2>Force sensors</h2>
+  <div id="forces"></div>
+  <div class="hint">Drag to orbit, right-drag to pan, wheel to zoom. Bars span ORCA's range; the tick is 0°.
+    Joints not in the calibration stay in the CAD pose (greyed out).</div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
